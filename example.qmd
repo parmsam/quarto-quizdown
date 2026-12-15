@@ -1,5 +1,10 @@
 ---
 title: "Quarto Quizdown Example"
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
 filters: 
     - quizdown
 ---
