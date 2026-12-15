@@ -2,6 +2,13 @@
 
 This is a Quarto extension for creating short interactive quizzes in Quarto documents. This project ports the [hugo-quiz extension](https://github.com/bonartm/hugo-quiz/), originally developed by [bonartm](https://github.com/bonartm), over to Quarto. It is based on the [quizdown-js](https://github.com/bonartm/quizdown-js) library.
 
+<p>
+  <img src="example-light.png" alt="Quizdown quiz in light mode" width="49%"/>
+  <img src="example-dark.png" alt="Quizdown quiz in dark mode" width="49%"/>
+</p>
+
+Live demo: <https://parmsam.github.io/quarto-quizdown/> (use the toggle in the top right to switch between light and dark mode).
+
 ## Installing
 
 
@@ -77,5 +84,13 @@ Quizzes follow Quarto's light/dark theme toggle. In dark mode, the secondary and
 
 ## Example
 
-Here is the source code for a minimal example: [example.qmd](example.qmd).
+Here is the source code for a minimal example: [example.qmd](example.qmd). It sets both a light and a dark theme, so the rendered page has a light/dark toggle:
+
+```yaml
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+```
 
