@@ -73,6 +73,8 @@ $$
 
 See the [quizdown documentation](https://github.com/bonartm/quizdown-js) for more information on how to use the quizdown library. The online editor is available at [https://bonartm.github.io/quizdown-js/](https://bonartm.github.io/quizdown-js/).
 
+Quizzes follow Quarto's light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained.
+
 ## Example
 
 Here is the source code for a minimal example: [example.qmd](example.qmd).
