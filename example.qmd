@@ -42,10 +42,24 @@ x[2] = 4
 print(x[2])
 ~~~
 
-- [ ] 1
-- [ ] 2
-- [ ] 3
-- [x] 4
+1. [ ] 1
+1. [ ] 2
+1. [ ] 3
+1. [x] 4
+
+# Mutable Python types
+
+Which of these Python types are mutable? Select all that apply.
+
+> You can change a mutable object after creating it.
+
+- [x] `list`
+- [x] `dict`
+- [x] `set`
+- [ ] `tuple`
+    > Tuples are immutable.
+- [ ] `str`
+    > Strings are immutable.
 
 ## The sound of dog
 
@@ -53,11 +67,11 @@ What do dogs sound like?
 
 > Some hint
 
-- [ ] yes
-- [ ] no
-- [ ] `self.sound = "meow"`
+1. [ ] yes
+1. [ ] no
+1. [ ] `self.sound = "meow"`
     > That's a cat!
-- [x] wuff
+1. [x] wuff
 
 # What is the capital of Germany?
 
