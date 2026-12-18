@@ -56,21 +56,22 @@ The syntax comes from [quizdown-js](https://github.com/bonartm/quizdown-js) and 
 
 | Type | Answer list | Example |
 |---|---|---|
-| Multiple choice (one or more answers correct) | Unordered task list | `- [x] wuff` / `- [ ] meow` |
+| Multiple choice (one or more answers correct) | Unordered task list | `- [x] list` / `- [ ] tuple` |
 | Single choice (exactly one answer correct) | Ordered task list | `1. [x] Berlin` / `1. [ ] Hamburg` |
 | Sequence (put the items in order) | Ordered list without checkboxes | `1. Monday` / `2. Tuesday` |
 
 **Multiple choice:** mark every correct answer with `[x]`.
 
 ```markdown
-## The sound of dog
+# Mutable Python types
 
-What do dogs sound like?
+Which of these Python types are mutable? Select all that apply.
 
-- [ ] yes
-- [ ] no
-- [ ] `self.sound = "meow"`
-- [x] wuff
+- [x] `list`
+- [x] `dict`
+- [x] `set`
+- [ ] `tuple`
+- [ ] `str`
 ```
 
 **Single choice:** use a numbered list and mark the one correct answer with `[x]`. Every item can be numbered `1.`.
@@ -108,9 +109,9 @@ What do dogs sound like?
 
 > Some hint
 
-- [ ] `self.sound = "meow"`
+1. [ ] `self.sound = "meow"`
     > That's a cat!
-- [x] wuff
+1. [x] wuff
 ```
 
 ### Formatting, code, images and math
@@ -131,9 +132,9 @@ x[2] = 4
 print(x[2])
 ~~~
 
-- [ ] 1
-- [ ] 3
-- [x] 4
+1. [ ] 1
+1. [ ] 3
+1. [x] 4
 ```
 ````
 
