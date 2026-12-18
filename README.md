@@ -80,6 +80,29 @@ $$
 
 See the [quizdown documentation](https://github.com/bonartm/quizdown-js) for more information on how to use the quizdown library. The online editor is available at [https://bonartm.github.io/quizdown-js/](https://bonartm.github.io/quizdown-js/).
 
+## Checking answers as you go
+
+Each quiz shows a **Check answer** button under the navigation buttons, so a reader can grade the current question right away instead of waiting for the end. The feedback clears when they change their answer or move to another question. The end-of-quiz results still work as before.
+
+It is on by default. To turn it off for every quiz in a document, add this to the YAML header:
+
+```yaml
+quizdown:
+  check-answers: false
+```
+
+To turn it off (or back on) for one quiz, set `check_answers` in that quiz's options block. This overrides the document setting:
+
+````markdown
+```quizdown
+---
+check_answers: false
+---
+
+# Question goes here...
+```
+````
+
 Quizzes follow Quarto's light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained.
 
 ## Example
