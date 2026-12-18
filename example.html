@@ -291,7 +291,7 @@ Note
 </div>
 </div>
 <p>Try out the original live code editor for quizdown: <a href="https://bonartm.github.io/quizdown-live-editor/">https://bonartm.github.io/quizdown-live-editor/</a></p>
-<div class="quizdown">
+<div class="quizdown" data-check-answers="true">
 ---
 primary_color: orange
 secondary_color: lightgray
@@ -326,9 +326,27 @@ What do dogs sound like?
 - [ ] yes
 - [ ] no
 - [ ] `self.sound = "meow"`
+    &gt; That's a cat!
 - [x] wuff
 
-## Put the [days](https://en.wikipedia.org/wiki/Day) in order!
+# What is the capital of Germany?
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg/405px-Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg)
+
+&gt; It's the largest city in Germany!
+
+1. [ ] Frankfurt
+1. [x] Berlin
+1. [ ] Hamburg
+1. [ ] Munich
+
+# Put the [days](https://en.wikipedia.org/wiki/Day) in order!
+
+Quizdown also renders formulas:
+
+$$
+x = \frac{a+b^2}{\sqrt{b+c}}
+$$
 
 &gt; Monday is the *first* day of the week.
 
@@ -336,7 +354,7 @@ What do dogs sound like?
 2. Tuesday
 3. Wednesday
 4. Friday
-5. Saturday  
+5. Saturday
 </div>
 <p>Here’s the README from the Github Repo, in case you missed it:</p>
 <section id="quizdown-extension-for-quarto" class="level1">
@@ -356,63 +374,215 @@ What do dogs sound like?
 <p>You can use the <code>quizdown</code> extension in your Quarto documents by adding the following to the YAML header:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span><span class="at"> </span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> quizdown</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then, you can create a quiz using the <code>quizdown</code> codeblock:</p>
+<p>Then write a quiz inside a <code>quizdown</code> (or <code>{quizdown}</code>) code block:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="in"># Python Lists (multiple choice)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="in"># What is the capital of Germany?</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="in">What is the value of `x[2]`?</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="in">&gt; It's the largest city in Germany!</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">&gt; Python lists are mutable!</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="in">~~~python</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="in">x = [2, 3, 4]</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="in">x[2] = 4</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="in">print(x[2])</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="in">- [ ] 1</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="in">- [ ] 2</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="in">- [ ] 3</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="in">- [x] 4</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="in"># What is the capital of Germany (single choice)? </span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="in">![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg/405px-Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg)</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="in">&gt; It's the largest city in Germany!         </span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="in">1. [ ] Frankfurt</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="in">1. [x] Berlin</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="in">1. [ ] Hamburg</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="in">1. [ ] Munich</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="in"># Put the [days](https://en.wikipedia.org/wiki/Day) in order (sequence)!</span></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="in">Quizdown also renders formulas:</span></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="in">$$</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="in">x = \frac{a+b^2}{\sqrt{b+c}}</span></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="in">$$</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="in">&gt; Monday is the *first* day of the week.</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="in">1. Monday</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="in">2. Tuesday</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="in">3. Wednesday</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="in">4. Friday</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="in">5. Saturday</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>See the <a href="https://github.com/bonartm/quizdown-js">quizdown documentation</a> for more information on how to use the quizdown library. The online editor is available at <a href="https://bonartm.github.io/quizdown-js/">https://bonartm.github.io/quizdown-js/</a>.</p>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">1. [ ] Frankfurt</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="in">1. [x] Berlin</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="in">1. [ ] Hamburg</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each code block becomes one quiz, and a document can have as many as you like.</p>
+</section>
+<section id="writing-questions" class="level2">
+<h2 class="anchored" data-anchor-id="writing-questions">Writing questions</h2>
+<p>The syntax comes from <a href="https://github.com/bonartm/quizdown-js">quizdown-js</a> and is the same one <a href="https://github.com/bonartm/hugo-quiz/">hugo-quiz</a> uses. A quiz is ordinary markdown:</p>
+<ul>
+<li>Each question starts with a heading. The heading level (<code>#</code>, <code>##</code>, <code>###</code>) makes no difference to how it looks.</li>
+<li>Any text, code or images between the heading and the answers form the question body.</li>
+<li>The answer list sets the question type (see below).</li>
+</ul>
+<section id="question-types" class="level3">
+<h3 class="anchored" data-anchor-id="question-types">Question types</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Answer list</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multiple choice (one or more answers correct)</td>
+<td>Unordered task list</td>
+<td><code>- [x] wuff</code> / <code>- [ ] meow</code></td>
+</tr>
+<tr class="even">
+<td>Single choice (exactly one answer correct)</td>
+<td>Ordered task list</td>
+<td><code>1. [x] Berlin</code> / <code>1. [ ] Hamburg</code></td>
+</tr>
+<tr class="odd">
+<td>Sequence (put the items in order)</td>
+<td>Ordered list without checkboxes</td>
+<td><code>1. Monday</code> / <code>2. Tuesday</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Multiple choice:</strong> mark every correct answer with <code>[x]</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## The sound of dog</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>What do dogs sound like?</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> yes</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> no</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> <span class="in">`self.sound = "meow"`</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> wuff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Single choice:</strong> use a numbered list and mark the one correct answer with <code>[x]</code>. Every item can be numbered <code>1.</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># What is the capital of Germany?</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="co">[ ]</span> Frankfurt</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="co">[</span><span class="ot">x</span><span class="co">]</span> Berlin</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="co">[ ]</span> Hamburg</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="co">[ ]</span> Munich</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Sequence:</strong> write the items in the correct order with no checkboxes. Readers see them shuffled and drag them into order. Sequence answers are always shuffled, whatever the <code>shuffle_answers</code> setting says.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Put the days in order!</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Monday</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Tuesday</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Wednesday</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Friday</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Saturday</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="hints-and-answer-comments" class="level3">
+<h3 class="anchored" data-anchor-id="hints-and-answer-comments">Hints and answer comments</h3>
+<ul>
+<li><strong>Hint:</strong> a blockquote between the question and the answers. Readers reveal it with the 💡 button, which is greyed out when a question has no hint.</li>
+<li><strong>Answer comment:</strong> a blockquote indented four spaces under an answer. It appears on the results page only if the reader chose that answer.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## The sound of dog</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>What do dogs sound like?</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Some hint</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> <span class="in">`self.sound = "meow"`</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="at">    &gt; That's a cat!</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> wuff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="formatting-code-images-and-math" class="level3">
+<h3 class="anchored" data-anchor-id="formatting-code-images-and-math">Formatting, code, images and math</h3>
+<p>Questions, answers and hints can use normal markdown: <strong>bold</strong>, <em>italics</em>, <code>inline code</code>, <a href="https://quarto.org">links</a> and images (<code>![](https://...)</code>). Code blocks get syntax highlighting, and <code>$...$</code> and <code>$$...$$</code> render as math with KaTeX.</p>
+<p>A code block inside a quiz needs a different fence from the <code>quizdown</code> block around it, or Quarto ends the quiz early. Use <code>~~~</code> for the inner block:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="in"># Python Lists</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="in">What is the value of `x[2]`?</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="in">~~~python</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="in">x = [2, 3, 4]</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="in">x[2] = 4</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="in">print(x[2])</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="in">- [ ] 1</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="in">- [ ] 3</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="in">- [x] 4</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alternatively, give the outer block a longer fence (four backticks) and keep three backticks inside.</p>
+</section>
+<section id="options" class="level3">
+<h3 class="anchored" data-anchor-id="options">Options</h3>
+<p>To set options for a quiz, put a YAML block between <code>---</code> lines at the very top of the <code>quizdown</code> block, before the first question:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">primary_color:</span><span class="co"> orange</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">secondary_color:</span><span class="co"> lightgray</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="an">text_color:</span><span class="co"> black</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="an">shuffle_questions:</span><span class="co"> false</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="an">shuffle_answers:</span><span class="co"> true</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu"># First question...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>primary_color</code></td>
+<td><code>steelblue</code></td>
+<td>Accent color for the progress bar, selected answers and buttons.</td>
+</tr>
+<tr class="even">
+<td><code>secondary_color</code></td>
+<td><code>#f2f2f2</code></td>
+<td>Background color of the answers.</td>
+</tr>
+<tr class="odd">
+<td><code>text_color</code></td>
+<td><code>black</code></td>
+<td>Text color of the answers.</td>
+</tr>
+<tr class="even">
+<td><code>shuffle_answers</code></td>
+<td><code>true</code></td>
+<td>Shuffle the answers of each question.</td>
+</tr>
+<tr class="odd">
+<td><code>shuffle_questions</code></td>
+<td><code>false</code></td>
+<td>Shuffle the order of the questions. They are reshuffled on each page load, not when the reader presses the reset button.</td>
+</tr>
+<tr class="even">
+<td><code>nQuestions</code></td>
+<td>all</td>
+<td>Show this many randomly chosen questions. Only applies when <code>shuffle_questions</code> is <code>true</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>locale</code></td>
+<td>browser language</td>
+<td>Language of the quiz buttons and results: <code>en</code>, <code>de</code>, <code>fr</code> or <code>es</code>.</td>
+</tr>
+<tr class="even">
+<td><code>check_answers</code></td>
+<td><code>true</code></td>
+<td>Show the <strong>Check answer</strong> button. This one comes from this extension; see <a href="#checking-answers-as-you-go">below</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The color and shuffle options also accept camelCase (<code>primaryColor</code>, <code>shuffleAnswers</code> and so on). <code>nQuestions</code> and <code>locale</code> work only in the spelling shown.</p>
+<blockquote class="blockquote">
+<p><strong>Per-question options are not supported.</strong> The quizdown-js docs also describe an options block placed after a question heading, for example to turn off <code>shuffle_answers</code> for one question. The version bundled here (quizdown-js 0.6.0) ignores those blocks; only the block at the top of the quiz takes effect. To give one question different settings, put it in its own <code>quizdown</code> block.</p>
+</blockquote>
+<p>For more detail, see the <a href="https://github.com/bonartm/quizdown-js/blob/main/docs/syntax.md">quizdown-js syntax</a> and <a href="https://github.com/bonartm/quizdown-js/blob/main/docs/options.md">options</a> docs. You can try quizzes out in the <a href="https://bonartm.github.io/quizdown-live-editor/">quizdown live editor</a>.</p>
+</section>
+</section>
+<section id="checking-answers-as-you-go" class="level2">
+<h2 class="anchored" data-anchor-id="checking-answers-as-you-go">Checking answers as you go</h2>
+<p>Each quiz shows a <strong>Check answer</strong> button under the navigation buttons, so a reader can grade the current question right away instead of waiting for the end. The feedback clears when they change their answer or move to another question. The end-of-quiz results still work as before.</p>
+<p>It is on by default. To turn it off for every quiz in a document, add this to the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">check-answers</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To turn it off (or back on) for one quiz, set <code>check_answers</code> in that quiz’s options block. This overrides the document setting:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="in">check_answers: false</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quizzes follow Quarto’s light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained.</p>
 </section>
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
 <p>Here is the source code for a minimal example: <a href="example.qmd">example.qmd</a>. It sets both a light and a dark theme, so the rendered page has a light/dark toggle:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 
