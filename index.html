@@ -548,7 +548,12 @@ $$
 <tr class="even">
 <td><code>check_answers</code></td>
 <td><code>true</code></td>
-<td>Show the <strong>Check answer</strong> button. This one comes from this extension; see <a href="#checking-answers-as-you-go">below</a>.</td>
+<td>Show the <strong>Check answer</strong> button. Added by this extension; see <a href="#checking-answers-as-you-go">Checking answers as you go</a>.</td>
+</tr>
+<tr class="odd">
+<td><code>footer</code></td>
+<td><code>quizdown</code></td>
+<td>Text under the quiz, or <code>false</code> to hide it. Added by this extension; see <a href="#footer">Footer</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -573,16 +578,35 @@ $$
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quizzes follow Quarto’s light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained.</p>
+<p>The button uses the quiz’s <code>primary_color</code>, with black or white text, whichever is easier to read on it. The button and its messages appear in the quiz’s language: English, German, French or Spanish, set by <code>locale</code> or taken from the reader’s browser, as for the rest of the quiz.</p>
+</section>
+<section id="footer" class="level2">
+<h2 class="anchored" data-anchor-id="footer">Footer</h2>
+<p>Each quiz has a small footer that reads <strong>quizdown</strong> and links to <a href="https://github.com/bonartm/quizdown-js">quizdown-js</a>. To change the text for every quiz in a document, or hide it with <code>false</code>, add this to the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">footer</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 3 review"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To change it for one quiz, set <code>footer</code> in that quiz’s options block. This overrides the document setting:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="in">footer: false</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Custom footer text is shown as plain text, without a link.</p>
+</section>
+<section id="light-and-dark-mode" class="level2">
+<h2 class="anchored" data-anchor-id="light-and-dark-mode">Light and dark mode</h2>
+<p>Quizzes follow Quarto’s light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained. Code blocks and inline code switch to dark colors too.</p>
 </section>
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
 <p>Here is the source code for a minimal example: <a href="example.qmd">example.qmd</a>. It sets both a light and a dark theme, so the rendered page has a light/dark toggle:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 
