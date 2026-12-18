@@ -10,6 +10,44 @@ document.addEventListener("DOMContentLoaded", function () {
 :host(.qd-dark) button { background-color: #2a3442 !important; }
 :host(.qd-dark) button:disabled { background-color: #1b222c !important; }
 :host(.qd-dark) svg { fill: currentColor; }
+:host(.qd-dark) code {
+  background-color: #2a3442 !important;
+  color: #dde3ea !important;
+}
+:host(.qd-dark) .hljs,
+:host(.qd-dark) pre code.hljs {
+  background: #1b222c !important;
+  color: #dde3ea !important;
+}
+:host(.qd-dark) .hljs-comment,
+:host(.qd-dark) .hljs-quote,
+:host(.qd-dark) .hljs-meta { color: #8b949e !important; }
+:host(.qd-dark) .hljs-keyword,
+:host(.qd-dark) .hljs-selector-tag,
+:host(.qd-dark) .hljs-subst { color: #ff7b72 !important; }
+:host(.qd-dark) .hljs-number,
+:host(.qd-dark) .hljs-literal,
+:host(.qd-dark) .hljs-variable,
+:host(.qd-dark) .hljs-template-variable,
+:host(.qd-dark) .hljs-tag .hljs-attr { color: #79c0ff !important; }
+:host(.qd-dark) .hljs-string,
+:host(.qd-dark) .hljs-doctag { color: #a5d6ff !important; }
+:host(.qd-dark) .hljs-title,
+:host(.qd-dark) .hljs-section,
+:host(.qd-dark) .hljs-selector-id { color: #d2a8ff !important; }
+:host(.qd-dark) .hljs-type,
+:host(.qd-dark) .hljs-class .hljs-title,
+:host(.qd-dark) .hljs-built_in,
+:host(.qd-dark) .hljs-builtin-name { color: #ffa657 !important; }
+:host(.qd-dark) .hljs-tag,
+:host(.qd-dark) .hljs-name,
+:host(.qd-dark) .hljs-attribute,
+:host(.qd-dark) .hljs-regexp,
+:host(.qd-dark) .hljs-link { color: #7ee787 !important; }
+:host(.qd-dark) .hljs-symbol,
+:host(.qd-dark) .hljs-bullet { color: #f2cc60 !important; }
+:host(.qd-dark) .hljs-deletion { background: #490202 !important; }
+:host(.qd-dark) .hljs-addition { background: #04260f !important; }
 .qd-check {
   display: flex;
   align-items: center;
