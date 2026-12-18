@@ -180,10 +180,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let checkedQuestion = null;
         let checkedSelection = null;
+        let prompting = false;
 
         function clearFeedback() {
             checkedQuestion = null;
             checkedSelection = null;
+            prompting = false;
             feedback.textContent = "";
             feedback.className = "qd-check-feedback";
         }
@@ -200,6 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!question.selected || question.selected.length === 0) {
                 clearFeedback();
                 feedback.textContent = t.select;
+                prompting = true;
                 return;
             }
             const correct = question.isCorrect();
@@ -213,6 +216,11 @@ document.addEventListener("DOMContentLoaded", function () {
         function onInteraction(event) {
             if (bar.contains(event.target)) return;
             setTimeout(function () {
+                if (prompting) {
+                    const q = current();
+                    if (q && q.selected && q.selected.length) clearFeedback();
+                    return;
+                }
                 if (!checkedQuestion) return;
                 const question = current();
                 if (question !== checkedQuestion ||
@@ -267,5 +275,71 @@ document.addEventListener("DOMContentLoaded", function () {
             attributes: true,
             attributeFilter: ["class"]
         });
+
+        enableKeyboardShortcuts(quizzes);
     });
+
+    // Keyboard shortcuts for the quiz the reader last clicked or tabbed
+    // into. Clicking anywhere else turns them off, so the arrow keys still
+    // scroll the page.
+    function enableKeyboardShortcuts(quizzes) {
+        let active = null;
+
+        function quizFromEvent(event) {
+            return event.composedPath().find(function (node) {
+                return node.classList && node.classList.contains("quizdown") &&
+                    Array.prototype.includes.call(quizzes, node);
+            }) || null;
+        }
+        document.addEventListener("pointerdown", function (event) {
+            active = quizFromEvent(event);
+        }, true);
+        document.addEventListener("focusin", function (event) {
+            active = quizFromEvent(event);
+        }, true);
+
+        // Buttons are found by icon, since their titles are translated.
+        function navButton(root, icon) {
+            const svg = root.querySelector('.card .container > .row svg[data-icon="' + icon + '"]');
+            return svg ? svg.closest("button") : null;
+        }
+        function press(button) {
+            if (!button || button.disabled) return false;
+            button.click();
+            return true;
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (!active || !active.shadowRoot || !active.isConnected) return;
+            if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+            const target = event.composedPath()[0];
+            if (target && (target.isContentEditable ||
+                /^(TEXTAREA|SELECT)$/.test(target.tagName) ||
+                (target.tagName === "INPUT" && !/^(checkbox|radio)$/.test(target.type)))) {
+                return;
+            }
+            const root = active.shadowRoot;
+            let handled = false;
+
+            if (event.key === "ArrowLeft") {
+                handled = press(navButton(root, "arrow-left"));
+            } else if (event.key === "ArrowRight") {
+                handled = press(navButton(root, "arrow-right"));
+            } else if (event.key === "h" || event.key === "H") {
+                handled = press(navButton(root, "lightbulb"));
+            } else if (event.key === "Enter") {
+                // A focused button keeps its own Enter behavior.
+                if (target && target.tagName === "BUTTON") return;
+                handled = press(root.querySelector(".qd-check:not([hidden]) .qd-check-button"));
+            } else if (/^[1-9]$/.test(event.key)) {
+                const labels = root.querySelectorAll(".card fieldset label");
+                const label = labels[Number(event.key) - 1];
+                if (label) {
+                    label.click();
+                    handled = true;
+                }
+            }
+            if (handled) event.preventDefault();
+        });
+    }
 });

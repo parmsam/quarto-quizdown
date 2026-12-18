@@ -580,6 +580,41 @@ $$
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The button uses the quiz’s <code>primary_color</code>, with black or white text, whichever is easier to read on it. The button and its messages appear in the quiz’s language: English, German, French or Spanish, set by <code>locale</code> or taken from the reader’s browser, as for the rest of the quiz.</p>
 </section>
+<section id="keyboard-shortcuts" class="level2">
+<h2 class="anchored" data-anchor-id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Once a reader clicks into a quiz or reaches it with <kbd>Tab</kbd>, these keys control it:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><kbd>←</kbd> / <kbd>→</kbd></td>
+<td>Previous / next question</td>
+</tr>
+<tr class="even">
+<td><kbd>1</kbd>–<kbd>9</kbd></td>
+<td>Select or unselect that answer (multiple and single choice)</td>
+</tr>
+<tr class="odd">
+<td><kbd>Enter</kbd></td>
+<td>Check answer</td>
+</tr>
+<tr class="even">
+<td><kbd>H</kbd></td>
+<td>Show the hint</td>
+</tr>
+</tbody>
+</table>
+<p>Shortcuts apply only to the quiz the reader is using, and clicking anywhere outside it turns them off, so the arrow keys scroll the page as usual. They are ignored while <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> or <kbd>Alt</kbd> is held, and <kbd>Enter</kbd> on a focused button still presses that button.</p>
+</section>
 <section id="footer" class="level2">
 <h2 class="anchored" data-anchor-id="footer">Footer</h2>
 <p>Each quiz has a small footer that reads <strong>quizdown</strong> and links to <a href="https://github.com/bonartm/quizdown-js">quizdown-js</a>. To change the text for every quiz in a document, or hide it with <code>false</code>, add this to the YAML header:</p>
