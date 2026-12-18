@@ -9,6 +9,19 @@ This is a Quarto extension for creating short interactive quizzes in Quarto docu
 
 Live demo: <https://parmsam.github.io/quarto-quizdown/> (use the toggle in the top right to switch between light and dark mode).
 
+## What this extension adds to quizdown-js
+
+The original [quizdown-js](https://github.com/bonartm/quizdown-js) library was archived in November 2025 and is no longer maintained. This extension bundles its last release (v0.6.0) unchanged and adds these features on top of it:
+
+- **Check answer button:** readers can grade each question as they go instead of waiting for the end. See [Checking answers as you go](#checking-answers-as-you-go).
+- **Keyboard shortcuts:** arrow keys, number keys, <kbd>Enter</kbd> and <kbd>H</kbd> control the active quiz. See [Keyboard shortcuts](#keyboard-shortcuts).
+- **Dark mode:** quizzes, including their code blocks, follow Quarto's light/dark theme toggle. See [Light and dark mode](#light-and-dark-mode).
+- **Customizable footer:** change or hide the footer under each quiz. See [Footer](#footer).
+
+The Check answer button picks black or white text to stay readable on any `primary_color`, and it appears in the same languages as the rest of the quiz (English, German, French and Spanish).
+
+Because quizdown-js is archived, features it never finished, such as per-question options and new question types, are not available. Ideas and fixes for this extension are welcome as [issues](https://github.com/parmsam/quarto-quizdown/issues).
+
 ## Installing
 
 
