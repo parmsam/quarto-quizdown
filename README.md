@@ -198,6 +198,19 @@ check_answers: false
 
 The button uses the quiz's `primary_color`, with black or white text, whichever is easier to read on it. The button and its messages appear in the quiz's language: English, German, French or Spanish, set by `locale` or taken from the reader's browser, as for the rest of the quiz.
 
+## Keyboard shortcuts
+
+Once a reader clicks into a quiz or reaches it with <kbd>Tab</kbd>, these keys control it:
+
+| Key | Action |
+|---|---|
+| <kbd>←</kbd> / <kbd>→</kbd> | Previous / next question |
+| <kbd>1</kbd>–<kbd>9</kbd> | Select or unselect that answer (multiple and single choice) |
+| <kbd>Enter</kbd> | Check answer |
+| <kbd>H</kbd> | Show the hint |
+
+Shortcuts apply only to the quiz the reader is using, and clicking anywhere outside it turns them off, so the arrow keys scroll the page as usual. They are ignored while <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> or <kbd>Alt</kbd> is held, and <kbd>Enter</kbd> on a focused button still presses that button.
+
 ## Footer
 
 Each quiz has a small footer that reads **quizdown** and links to [quizdown-js](https://github.com/bonartm/quizdown-js). To change the text for every quiz in a document, or hide it with `false`, add this to the YAML header:
