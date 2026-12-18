@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
   border-radius: 4px;
   padding: 0.4em 1em;
   font: inherit;
-  color: white;
+  color: var(--qd-check-text, white);
   background-color: var(--quizdown-color-primary, steelblue);
 }
 .qd-check-button:hover { filter: brightness(1.1); }
@@ -83,6 +83,64 @@ document.addEventListener("DOMContentLoaded", function () {
         return !/^(false|no|off|0)$/i.test(String(value).trim());
     }
 
+    // UI text for the languages quizdown-js itself supports.
+    const strings = {
+        en: { check: "Check answer", correct: "✅ Correct!", incorrect: "❌ Not quite. Try again.", select: "Select an answer first." },
+        de: { check: "Antwort prüfen", correct: "✅ Richtig!", incorrect: "❌ Leider falsch. Versuchen Sie es noch einmal.", select: "Bitte wählen Sie zuerst eine Antwort aus." },
+        fr: { check: "Vérifier la réponse", correct: "✅ Correct !", incorrect: "❌ Pas tout à fait. Réessayez.", select: "Choisissez d'abord une réponse." },
+        es: { check: "Comprobar respuesta", correct: "✅ ¡Correcto!", incorrect: "❌ No exactamente. Inténtelo de nuevo.", select: "Seleccione primero una respuesta." }
+    };
+
+    // Same rule as quizdown-js: the quiz's `locale`, else the browser language.
+    function getStrings(quiz) {
+        const lang = String(quiz.config.locale || navigator.language || "en")
+            .slice(0, 2).toLowerCase();
+        return strings[lang] || strings.en;
+    }
+
+    // Black or white text, whichever contrasts more with the button color.
+    function readableTextColor(cssColor) {
+        const m = String(cssColor).match(/rgba?\(([^)]+)\)/);
+        if (!m) return "white";
+        const [r, g, b] = m[1].split(",").slice(0, 3).map(function (v) {
+            const c = parseFloat(v) / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        // Contrast with white is 1.05/(lum+0.05); with black, (lum+0.05)/0.05.
+        return 1.05 / (lum + 0.05) >= (lum + 0.05) / 0.05 ? "white" : "black";
+    }
+
+    // Footer under each quiz. By default it reads "quizdown" (the library's
+    // own footer, minus its version number) and links to quizdown-js.
+    // `footer: some text` replaces it; `footer: false` hides it. A per-quiz
+    // value overrides the document-level `quizdown: footer:` setting.
+    function applyFooter(el, quiz) {
+        const perQuiz = quiz ? quiz.config.footer : undefined;
+        const value = perQuiz !== undefined ? perQuiz : el.dataset.footer;
+        const hide = value === false || /^(false|no|off)$/i.test(String(value).trim());
+        const text = (value === undefined || value === null || value === true || hide)
+            ? null : String(value).trim() || null;
+        const root = el.shadowRoot;
+
+        // quizdown-js renders the footer after the app mounts, so re-apply
+        // whenever the shadow DOM changes.
+        function apply() {
+            const footer = root.querySelector(".credits");
+            if (!footer) return;
+            if (hide) {
+                footer.style.display = "none";
+            } else if (text) {
+                if (footer.textContent !== text) footer.textContent = text;
+            } else {
+                const link = footer.querySelector("a");
+                if (link && link.textContent !== "quizdown") link.textContent = "quizdown";
+            }
+        }
+        apply();
+        new MutationObserver(apply).observe(root, { childList: true, subtree: true });
+    }
+
     // The Svelte app keeps the parsed Quiz object as its `quiz` prop.
     function getQuiz(app) {
         if (!app || !app.$$ || !app.$$.props || !app.$$.ctx) return null;
@@ -92,13 +150,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function addCheckButton(el, quiz) {
         const root = el.shadowRoot;
+        const t = getStrings(quiz);
 
         const bar = document.createElement("div");
         bar.className = "qd-check";
         const button = document.createElement("button");
         button.type = "button";
         button.className = "qd-check-button";
-        button.textContent = "Check answer";
+        button.textContent = t.check;
         const feedback = document.createElement("span");
         feedback.className = "qd-check-feedback";
         feedback.setAttribute("aria-live", "polite");
@@ -115,6 +174,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
         place();
+        button.style.setProperty("--qd-check-text",
+            readableTextColor(getComputedStyle(button).backgroundColor));
         new MutationObserver(place).observe(root, { childList: true, subtree: true });
 
         let checkedQuestion = null;
@@ -138,13 +199,13 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!question) return;
             if (!question.selected || question.selected.length === 0) {
                 clearFeedback();
-                feedback.textContent = "Select an answer first.";
+                feedback.textContent = t.select;
                 return;
             }
             const correct = question.isCorrect();
             checkedQuestion = question;
             checkedSelection = JSON.stringify(question.selected);
-            feedback.textContent = correct ? "✅ Correct!" : "❌ Not quite. Try again.";
+            feedback.textContent = correct ? t.correct : t.incorrect;
             feedback.className = "qd-check-feedback " + (correct ? "qd-correct" : "qd-incorrect");
         });
 
@@ -182,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
             el.shadowRoot.appendChild(style);
 
             const quiz = getQuiz(app);
+            applyFooter(el, quiz);
             if (!quiz) return;
             // Per-quiz `check_answers` overrides the document-level setting.
             const perQuiz = quiz.config.check_answers !== undefined

@@ -164,7 +164,8 @@ shuffle_answers: true
 | `shuffle_questions` | `false` | Shuffle the order of the questions. They are reshuffled on each page load, not when the reader presses the reset button. |
 | `nQuestions` | all | Show this many randomly chosen questions. Only applies when `shuffle_questions` is `true`. |
 | `locale` | browser language | Language of the quiz buttons and results: `en`, `de`, `fr` or `es`. |
-| `check_answers` | `true` | Show the **Check answer** button. This one comes from this extension; see [below](#checking-answers-as-you-go). |
+| `check_answers` | `true` | Show the **Check answer** button. Added by this extension; see [Checking answers as you go](#checking-answers-as-you-go). |
+| `footer` | `quizdown` | Text under the quiz, or `false` to hide it. Added by this extension; see [Footer](#footer). |
 
 The color and shuffle options also accept camelCase (`primaryColor`, `shuffleAnswers` and so on). `nQuestions` and `locale` work only in the spelling shown.
 
@@ -195,7 +196,34 @@ check_answers: false
 ```
 ````
 
-Quizzes follow Quarto's light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained.
+The button uses the quiz's `primary_color`, with black or white text, whichever is easier to read on it. The button and its messages appear in the quiz's language: English, German, French or Spanish, set by `locale` or taken from the reader's browser, as for the rest of the quiz.
+
+## Footer
+
+Each quiz has a small footer that reads **quizdown** and links to [quizdown-js](https://github.com/bonartm/quizdown-js). To change the text for every quiz in a document, or hide it with `false`, add this to the YAML header:
+
+```yaml
+quizdown:
+  footer: "Chapter 3 review"
+```
+
+To change it for one quiz, set `footer` in that quiz's options block. This overrides the document setting:
+
+````markdown
+```quizdown
+---
+footer: false
+---
+
+# Question goes here...
+```
+````
+
+Custom footer text is shown as plain text, without a link.
+
+## Light and dark mode
+
+Quizzes follow Quarto's light/dark theme toggle. In dark mode, the secondary and text colors are overridden for readability; the configured primary color is retained. Code blocks and inline code switch to dark colors too.
 
 ## Example
 
