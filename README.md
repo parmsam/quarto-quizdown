@@ -28,48 +28,66 @@ filters:
     - quizdown
 ```
 
-Then, you can create a quiz using the `quizdown` codeblock:
+Then write a quiz inside a `quizdown` (or `{quizdown}`) code block:
+
+````markdown
+```quizdown
+# What is the capital of Germany?
+
+> It's the largest city in Germany!
+
+1. [ ] Frankfurt
+1. [x] Berlin
+1. [ ] Hamburg
+```
+````
+
+Each code block becomes one quiz, and a document can have as many as you like.
+
+## Writing questions
+
+The syntax comes from [quizdown-js](https://github.com/bonartm/quizdown-js) and is the same one [hugo-quiz](https://github.com/bonartm/hugo-quiz/) uses. A quiz is ordinary markdown:
+
+- Each question starts with a heading. The heading level (`#`, `##`, `###`) makes no difference to how it looks.
+- Any text, code or images between the heading and the answers form the question body.
+- The answer list sets the question type (see below).
+
+### Question types
+
+| Type | Answer list | Example |
+|---|---|---|
+| Multiple choice (one or more answers correct) | Unordered task list | `- [x] wuff` / `- [ ] meow` |
+| Single choice (exactly one answer correct) | Ordered task list | `1. [x] Berlin` / `1. [ ] Hamburg` |
+| Sequence (put the items in order) | Ordered list without checkboxes | `1. Monday` / `2. Tuesday` |
+
+**Multiple choice:** mark every correct answer with `[x]`.
 
 ```markdown
-```quizdown
-# Python Lists (multiple choice)
+## The sound of dog
 
-What is the value of `x[2]`?
+What do dogs sound like?
 
-> Python lists are mutable!
+- [ ] yes
+- [ ] no
+- [ ] `self.sound = "meow"`
+- [x] wuff
+```
 
-~~~python
-x = [2, 3, 4]
-x[2] = 4
-print(x[2])
-~~~
+**Single choice:** use a numbered list and mark the one correct answer with `[x]`. Every item can be numbered `1.`.
 
-- [ ] 1
-- [ ] 2
-- [ ] 3
-- [x] 4
-
-# What is the capital of Germany (single choice)? 
-
-![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg/405px-Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg)
-
-> It's the largest city in Germany!         
+```markdown
+# What is the capital of Germany?
 
 1. [ ] Frankfurt
 1. [x] Berlin
 1. [ ] Hamburg
 1. [ ] Munich
+```
 
+**Sequence:** write the items in the correct order with no checkboxes. Readers see them shuffled and drag them into order. Sequence answers are always shuffled, whatever the `shuffle_answers` setting says.
 
-# Put the [days](https://en.wikipedia.org/wiki/Day) in order (sequence)!
-
-Quizdown also renders formulas:
-
-$$
-x = \frac{a+b^2}{\sqrt{b+c}}
-$$
-
-> Monday is the *first* day of the week.
+```markdown
+# Put the days in order!
 
 1. Monday
 2. Tuesday
@@ -78,7 +96,81 @@ $$
 5. Saturday
 ```
 
-See the [quizdown documentation](https://github.com/bonartm/quizdown-js) for more information on how to use the quizdown library. The online editor is available at [https://bonartm.github.io/quizdown-js/](https://bonartm.github.io/quizdown-js/).
+### Hints and answer comments
+
+- **Hint:** a blockquote between the question and the answers. Readers reveal it with the 💡 button, which is greyed out when a question has no hint.
+- **Answer comment:** a blockquote indented four spaces under an answer. It appears on the results page only if the reader chose that answer.
+
+```markdown
+## The sound of dog
+
+What do dogs sound like?
+
+> Some hint
+
+- [ ] `self.sound = "meow"`
+    > That's a cat!
+- [x] wuff
+```
+
+### Formatting, code, images and math
+
+Questions, answers and hints can use normal markdown: **bold**, *italics*, `inline code`, [links](https://quarto.org) and images (`![](https://...)`). Code blocks get syntax highlighting, and `$...$` and `$$...$$` render as math with KaTeX.
+
+A code block inside a quiz needs a different fence from the `quizdown` block around it, or Quarto ends the quiz early. Use `~~~` for the inner block:
+
+````markdown
+```quizdown
+# Python Lists
+
+What is the value of `x[2]`?
+
+~~~python
+x = [2, 3, 4]
+x[2] = 4
+print(x[2])
+~~~
+
+- [ ] 1
+- [ ] 3
+- [x] 4
+```
+````
+
+Alternatively, give the outer block a longer fence (four backticks) and keep three backticks inside.
+
+### Options
+
+To set options for a quiz, put a YAML block between `---` lines at the very top of the `quizdown` block, before the first question:
+
+```markdown
+---
+primary_color: orange
+secondary_color: lightgray
+text_color: black
+shuffle_questions: false
+shuffle_answers: true
+---
+
+# First question...
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `primary_color` | `steelblue` | Accent color for the progress bar, selected answers and buttons. |
+| `secondary_color` | `#f2f2f2` | Background color of the answers. |
+| `text_color` | `black` | Text color of the answers. |
+| `shuffle_answers` | `true` | Shuffle the answers of each question. |
+| `shuffle_questions` | `false` | Shuffle the order of the questions. They are reshuffled on each page load, not when the reader presses the reset button. |
+| `nQuestions` | all | Show this many randomly chosen questions. Only applies when `shuffle_questions` is `true`. |
+| `locale` | browser language | Language of the quiz buttons and results: `en`, `de`, `fr` or `es`. |
+| `check_answers` | `true` | Show the **Check answer** button. This one comes from this extension; see [below](#checking-answers-as-you-go). |
+
+The color and shuffle options also accept camelCase (`primaryColor`, `shuffleAnswers` and so on). `nQuestions` and `locale` work only in the spelling shown.
+
+> **Per-question options are not supported.** The quizdown-js docs also describe an options block placed after a question heading, for example to turn off `shuffle_answers` for one question. The version bundled here (quizdown-js 0.6.0) ignores those blocks; only the block at the top of the quiz takes effect. To give one question different settings, put it in its own `quizdown` block.
+
+For more detail, see the [quizdown-js syntax](https://github.com/bonartm/quizdown-js/blob/main/docs/syntax.md) and [options](https://github.com/bonartm/quizdown-js/blob/main/docs/options.md) docs. You can try quizzes out in the [quizdown live editor](https://bonartm.github.io/quizdown-live-editor/).
 
 ## Checking answers as you go
 

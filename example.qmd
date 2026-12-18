@@ -56,9 +56,27 @@ What do dogs sound like?
 - [ ] yes
 - [ ] no
 - [ ] `self.sound = "meow"`
+    > That's a cat!
 - [x] wuff
 
-## Put the [days](https://en.wikipedia.org/wiki/Day) in order!
+# What is the capital of Germany?
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg/405px-Siegessaeule_Aussicht_10-13_img4_Tiergarten.jpg)
+
+> It's the largest city in Germany!
+
+1. [ ] Frankfurt
+1. [x] Berlin
+1. [ ] Hamburg
+1. [ ] Munich
+
+# Put the [days](https://en.wikipedia.org/wiki/Day) in order!
+
+Quizdown also renders formulas:
+
+$$
+x = \frac{a+b^2}{\sqrt{b+c}}
+$$
 
 > Monday is the *first* day of the week.
 
@@ -66,7 +84,7 @@ What do dogs sound like?
 2. Tuesday
 3. Wednesday
 4. Friday
-5. Saturday  
+5. Saturday
 ```
 
 Here's the README from the Github Repo, in case you missed it:
