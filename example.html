@@ -378,6 +378,18 @@ $$
 <img src="example-light.png" alt="Quizdown quiz in light mode" width="49%"> <img src="example-dark.png" alt="Quizdown quiz in dark mode" width="49%">
 </p>
 <p>Live demo: <a href="https://parmsam.github.io/quarto-quizdown/" class="uri">https://parmsam.github.io/quarto-quizdown/</a> (use the toggle in the top right to switch between light and dark mode).</p>
+<section id="what-this-extension-adds-to-quizdown-js" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-extension-adds-to-quizdown-js">What this extension adds to quizdown-js</h2>
+<p>The original <a href="https://github.com/bonartm/quizdown-js">quizdown-js</a> library was archived in November 2025 and is no longer maintained. This extension bundles its last release (v0.6.0) unchanged and adds these features on top of it:</p>
+<ul>
+<li><strong>Check answer button:</strong> readers can grade each question as they go instead of waiting for the end. See <a href="#checking-answers-as-you-go">Checking answers as you go</a>.</li>
+<li><strong>Keyboard shortcuts:</strong> arrow keys, number keys, <kbd>Enter</kbd> and <kbd>H</kbd> control the active quiz. See <a href="#keyboard-shortcuts">Keyboard shortcuts</a>.</li>
+<li><strong>Dark mode:</strong> quizzes, including their code blocks, follow Quarto’s light/dark theme toggle. See <a href="#light-and-dark-mode">Light and dark mode</a>.</li>
+<li><strong>Customizable footer:</strong> change or hide the footer under each quiz. See <a href="#footer">Footer</a>.</li>
+</ul>
+<p>The Check answer button picks black or white text to stay readable on any <code>primary_color</code>, and it appears in the same languages as the rest of the quiz (English, German, French and Spanish).</p>
+<p>Because quizdown-js is archived, features it never finished, such as per-question options and new question types, are not available. Ideas and fixes for this extension are welcome as <a href="https://github.com/parmsam/quarto-quizdown/issues">issues</a>.</p>
+</section>
 <section id="installing" class="level2">
 <h2 class="anchored" data-anchor-id="installing">Installing</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add parmsam/quarto-quizdown</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
