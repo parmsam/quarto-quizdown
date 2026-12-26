@@ -87,6 +87,8 @@ Which of these Python types are mutable? Select all that apply.
 - [ ] `str`
 ```
 
+<img src="example-multiple-choice.png" alt="Multiple choice question about mutable Python types, with five answers" width="60%"/>
+
 **Single choice:** use a numbered list and mark the one correct answer with `[x]`. Every item can be numbered `1.`.
 
 ```markdown
@@ -97,6 +99,8 @@ Which of these Python types are mutable? Select all that apply.
 1. [ ] Hamburg
 1. [ ] Munich
 ```
+
+<img src="example-single-choice.png" alt="Single choice question about the capital of Germany, with four answers" width="60%"/>
 
 **Sequence:** write the items in the correct order with no checkboxes. Readers see them shuffled and drag them into order. Sequence answers are always shuffled, whatever the `shuffle_answers` setting says.
 
@@ -109,6 +113,8 @@ Which of these Python types are mutable? Select all that apply.
 4. Friday
 5. Saturday
 ```
+
+<img src="example-sequence.png" alt="Sequence question with shuffled days and up and down arrows to reorder them" width="60%"/>
 
 ### Hints and answer comments
 
