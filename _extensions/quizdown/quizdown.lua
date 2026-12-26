@@ -1,4 +1,5 @@
 local check_answers = true
+local answer_letters = false
 local footer = nil
 
 local function ensureHtmlDeps()
@@ -18,8 +19,18 @@ local function escapeAttr(s)
   return (s:gsub('&', '&amp;'):gsub('"', '&quot;'):gsub('<', '&lt;'):gsub('>', '&gt;'))
 end
 
--- Reads `quizdown: check-answers:` and `quizdown: footer:` from the
--- document's YAML header.
+-- Reads an on/off option, spelled with a hyphen or an underscore.
+local function readFlag(opts, name, default)
+  local value = opts[name]
+  if value == nil then value = opts[(name:gsub('-', '_'))] end
+  if value == nil then return default end
+  if type(value) == 'boolean' then return value end
+  local s = pandoc.utils.stringify(value):lower()
+  return not (s == 'false' or s == 'no' or s == 'off' or s == '0')
+end
+
+-- Reads `quizdown: check-answers:`, `quizdown: answer-letters:` and
+-- `quizdown: footer:` from the document's YAML header.
 local function readMeta(meta)
   local opts = meta['quizdown']
   if type(opts) ~= 'table' then return end
@@ -31,21 +42,15 @@ local function readMeta(meta)
     footer = pandoc.utils.stringify(f)
   end
 
-  local value = opts['check-answers']
-  if value == nil then value = opts['check_answers'] end
-  if value == nil then return end
-  if type(value) == 'boolean' then
-    check_answers = value
-  else
-    local s = pandoc.utils.stringify(value):lower()
-    check_answers = not (s == 'false' or s == 'no' or s == 'off' or s == '0')
-  end
+  check_answers = readFlag(opts, 'check-answers', check_answers)
+  answer_letters = readFlag(opts, 'answer-letters', answer_letters)
 end
 
 local function renderQuiz(block)
   if block.classes:includes('{quizdown}') or block.classes:includes('quizdown') then
     ensureHtmlDeps()
     local attr = ' data-check-answers="' .. tostring(check_answers) .. '"'
+      .. ' data-answer-letters="' .. tostring(answer_letters) .. '"'
     if footer ~= nil then
       attr = attr .. ' data-footer="' .. escapeAttr(footer) .. '"'
     end

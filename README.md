@@ -14,6 +14,7 @@ Live demo: <https://parmsam.github.io/quarto-quizdown/> (use the toggle in the t
 The original [quizdown-js](https://github.com/bonartm/quizdown-js) library was archived in November 2025 and is no longer maintained. This extension bundles its last release (v0.6.0) unchanged and adds these features on top of it:
 
 - **Check answer button:** readers can grade each question as they go instead of waiting for the end. See [Checking answers as you go](#checking-answers-as-you-go).
+- **Answer letters:** optionally label the answers A, B, C and so on, like a paper quiz. See [Answer letters](#answer-letters).
 - **Keyboard shortcuts:** arrow keys, number keys, <kbd>Enter</kbd> and <kbd>H</kbd> control the active quiz. See [Keyboard shortcuts](#keyboard-shortcuts).
 - **Dark mode:** quizzes, including their code blocks, follow Quarto's light/dark theme toggle. See [Light and dark mode](#light-and-dark-mode).
 - **Customizable footer:** change or hide the footer under each quiz. See [Footer](#footer).
@@ -185,9 +186,10 @@ shuffle_answers: true
 | `nQuestions` | all | Show this many randomly chosen questions. Only applies when `shuffle_questions` is `true`. |
 | `locale` | browser language | Language of the quiz buttons and results: `en`, `de`, `fr` or `es`. |
 | `check_answers` | `true` | Show the **Check answer** button. Added by this extension; see [Checking answers as you go](#checking-answers-as-you-go). |
+| `answer_letters` | `false` | Label the answers A, B, C and so on. Added by this extension; see [Answer letters](#answer-letters). |
 | `footer` | `quizdown` | Text under the quiz, or `false` to hide it. Added by this extension; see [Footer](#footer). |
 
-The color and shuffle options also accept camelCase (`primaryColor`, `shuffleAnswers` and so on). `nQuestions` and `locale` work only in the spelling shown.
+The color, shuffle and answer letter options also accept camelCase (`primaryColor`, `shuffleAnswers`, `answerLetters` and so on). `nQuestions` and `locale` work only in the spelling shown.
 
 > **Per-question options are not supported.** The quizdown-js docs also describe an options block placed after a question heading, for example to turn off `shuffle_answers` for one question. The version bundled here (quizdown-js 0.6.0) ignores those blocks; only the block at the top of the quiz takes effect. To give one question different settings, put it in its own `quizdown` block.
 
@@ -217,6 +219,34 @@ check_answers: false
 ````
 
 The button uses the quiz's `primary_color`, with black or white text, whichever is easier to read on it. The button and its messages appear in the quiz's language: English, German, French or Spanish, set by `locale` or taken from the reader's browser, as for the rest of the quiz.
+
+## Answer letters
+
+Answers can be labeled A, B, C and so on, like a paper quiz. This is off by default. To turn it on for every quiz in a document, add this to the YAML header:
+
+```yaml
+quizdown:
+  answer-letters: true
+```
+
+To turn it on (or back off) for one quiz, set `answer_letters` in that quiz's options block. This overrides the document setting:
+
+````markdown
+```quizdown
+---
+answer_letters: true
+---
+
+# What is the capital of Germany?
+
+1. [ ] Frankfurt
+1. [x] Berlin
+1. [ ] Hamburg
+1. [ ] Munich
+```
+````
+
+Letters follow the order on screen, so shuffled answers still read A, B, C from top to bottom, and the same answer can have a different letter for each reader. If your question refers to answers by letter, also set `shuffle_answers: false`. Sequence questions don't get letters, because their items move.
 
 ## Keyboard shortcuts
 

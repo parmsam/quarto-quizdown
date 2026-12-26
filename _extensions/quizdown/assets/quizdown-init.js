@@ -49,6 +49,13 @@ document.addEventListener("DOMContentLoaded", function () {
 :host(.qd-dark) .hljs-bullet { color: #f2cc60 !important; }
 :host(.qd-dark) .hljs-deletion { background: #490202 !important; }
 :host(.qd-dark) .hljs-addition { background: #04260f !important; }
+/* Letters follow the order on screen, so they stay A, B, C when shuffled. */
+:host(.qd-letters) .card fieldset { counter-reset: qd-letter; }
+:host(.qd-letters) .card fieldset label { counter-increment: qd-letter; }
+:host(.qd-letters) .card fieldset label > span::before {
+  content: counter(qd-letter, upper-alpha) ". ";
+  font-weight: 600;
+}
 .qd-check {
   display: flex;
   align-items: center;
@@ -82,6 +89,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (value === undefined || value === null || value === "") return true;
         if (typeof value === "boolean") return value;
         return !/^(false|no|off|0)$/i.test(String(value).trim());
+    }
+
+    function firstDefined() {
+        return Array.prototype.find.call(arguments, function (value) {
+            return value !== undefined;
+        });
     }
 
     // UI text for the languages quizdown-js itself supports.
@@ -254,14 +267,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const quiz = getQuiz(app);
             applyFooter(el, quiz);
             if (!quiz) return;
-            // Per-quiz `check_answers` overrides the document-level setting.
-            const perQuiz = quiz.config.check_answers !== undefined
-                ? quiz.config.check_answers
-                : quiz.config.checkAnswers;
-            const enabled = perQuiz !== undefined
-                ? isOn(perQuiz)
-                : isOn(el.dataset.checkAnswers);
-            if (enabled) addCheckButton(el, quiz);
+            // Per-quiz options override the document-level settings.
+            const config = quiz.config;
+            el.classList.toggle("qd-letters", isOn(firstDefined(
+                config.answer_letters, config.answerLetters,
+                el.dataset.answerLetters, false)));
+            if (isOn(firstDefined(config.check_answers, config.checkAnswers,
+                el.dataset.checkAnswers))) {
+                addCheckButton(el, quiz);
+            }
         });
 
         function syncTheme() {
