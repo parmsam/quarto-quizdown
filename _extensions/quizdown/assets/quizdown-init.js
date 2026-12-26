@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 :host(.qd-dark) button { background-color: #2a3442 !important; }
 :host(.qd-dark) button:disabled { background-color: #1b222c !important; }
 :host(.qd-dark) svg { fill: currentColor; }
+:host(.qd-dark) .item .buttons button { color: inherit; }
 :host(.qd-dark) code {
   background-color: #2a3442 !important;
   color: #dde3ea !important;
