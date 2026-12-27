@@ -291,7 +291,7 @@ Note
 </div>
 </div>
 <p>Try out the original live code editor for quizdown: <a href="https://bonartm.github.io/quizdown-live-editor/">https://bonartm.github.io/quizdown-live-editor/</a></p>
-<div class="quizdown" data-check-answers="true" data-answer-letters="false">
+<div class="quizdown" data-check-answers="true" data-answer-letters="false" data-progress="true" data-image-zoom="true">
 ---
 primary_color: orange
 secondary_color: lightgray
@@ -384,6 +384,9 @@ $$
 <ul>
 <li><strong>Check answer button:</strong> readers can grade each question as they go instead of waiting for the end. See <a href="#checking-answers-as-you-go">Checking answers as you go</a>.</li>
 <li><strong>Answer letters:</strong> optionally label the answers A, B, C and so on, like a paper quiz. See <a href="#answer-letters">Answer letters</a>.</li>
+<li><strong>Progress tracker:</strong> optionally show which questions a reader got right or missed, saved in their browser. See <a href="#progress-tracker">Progress tracker</a>.</li>
+<li><strong>Image zoom:</strong> pictures show at full size, and readers can click to enlarge them. See <a href="#image-zoom">Image zoom</a>.</li>
+<li><strong>Events:</strong> other scripts on the page can listen for answers and scores. See <a href="#events">Events</a>.</li>
 <li><strong>Keyboard shortcuts:</strong> arrow keys, number keys, <kbd>Enter</kbd> and <kbd>H</kbd> control the active quiz. See <a href="#keyboard-shortcuts">Keyboard shortcuts</a>.</li>
 <li><strong>Dark mode:</strong> quizzes, including their code blocks, follow Quarto’s light/dark theme toggle. See <a href="#light-and-dark-mode">Light and dark mode</a>.</li>
 <li><strong>Customizable footer:</strong> change or hide the footer under each quiz. See <a href="#footer">Footer</a>.</li>
@@ -587,13 +590,28 @@ $$
 <td>Label the answers A, B, C and so on. Added by this extension; see <a href="#answer-letters">Answer letters</a>.</td>
 </tr>
 <tr class="even">
+<td><code>progress</code></td>
+<td><code>false</code></td>
+<td>Show the progress tracker. Added by this extension; see <a href="#progress-tracker">Progress tracker</a>.</td>
+</tr>
+<tr class="odd">
+<td><code>progress_position</code></td>
+<td><code>above</code></td>
+<td>Put the tracker <code>above</code> or <code>below</code> the quiz. Added by this extension.</td>
+</tr>
+<tr class="even">
+<td><code>image_zoom</code></td>
+<td><code>true</code></td>
+<td>Show pictures at full size and let readers enlarge them. Added by this extension; see <a href="#image-zoom">Image zoom</a>.</td>
+</tr>
+<tr class="odd">
 <td><code>footer</code></td>
 <td><code>quizdown</code></td>
 <td>Text under the quiz, or <code>false</code> to hide it. Added by this extension; see <a href="#footer">Footer</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>The color, shuffle and answer letter options also accept camelCase (<code>primaryColor</code>, <code>shuffleAnswers</code>, <code>answerLetters</code> and so on). <code>nQuestions</code> and <code>locale</code> work only in the spelling shown.</p>
+<p>The color, shuffle, answer letter, progress and image zoom options also accept camelCase (<code>primaryColor</code>, <code>shuffleAnswers</code>, <code>answerLetters</code> and so on). <code>nQuestions</code> and <code>locale</code> work only in the spelling shown.</p>
 <blockquote class="blockquote">
 <p><strong>Per-question options are not supported.</strong> The quizdown-js docs also describe an options block placed after a question heading, for example to turn off <code>shuffle_answers</code> for one question. The version bundled here (quizdown-js 0.6.0) ignores those blocks; only the block at the top of the quiz takes effect. To give one question different settings, put it in its own <code>quizdown</code> block.</p>
 </blockquote>
@@ -636,6 +654,74 @@ $$
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Letters follow the order on screen, so shuffled answers still read A, B, C from top to bottom, and the same answer can have a different letter for each reader. If your question refers to answers by letter, also set <code>shuffle_answers: false</code>. Sequence questions don’t get letters, because their items move.</p>
 </section>
+<section id="progress-tracker" class="level2">
+<h2 class="anchored" data-anchor-id="progress-tracker">Progress tracker</h2>
+<p>The tracker shows how many questions the reader has right, how many they got on the first try, their best score, and a numbered button for each question. Buttons are marked ✓ or ✗ for the latest answer, the question on screen is outlined, and clicking a button jumps to that question.</p>
+<p>
+<img src="example-progress.png" alt="Progress tracker above a quiz in light mode: questions 1 and 4 right, question 2 missed and on screen" width="49%"> <img src="example-progress-dark.png" alt="The same progress tracker in dark mode" width="49%">
+</p>
+<p>It is off by default. To turn it on for every quiz in a document, add this to the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">progress</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">progress-position</span><span class="kw">:</span><span class="at"> below</span><span class="co">   # optional; the default is above</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For one quiz, set <code>progress</code> and <code>progress_position</code> in that quiz’s options block. These override the document settings:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="in">progress: true</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="in">progress_position: below</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>An answer counts when the reader presses <strong>Check answer</strong> or finishes the quiz. Readers can move the tracker above or below the quiz, and clear their progress; a position they choose applies to every quiz on the site and overrides yours.</p>
+<p>Progress is saved in the reader’s own browser (<code>localStorage</code>) and is never sent anywhere, so it doesn’t follow them to another browser or device. It is stored by page address, the quiz’s place on the page and each question’s heading. Moving a page, reordering its quizzes or rewording a heading starts that progress afresh.</p>
+</section>
+<section id="image-zoom" class="level2">
+<h2 class="anchored" data-anchor-id="image-zoom">Image zoom</h2>
+<p>Pictures in a quiz show at full size (up to the width of the quiz), and readers can click or tap one, or press <kbd>Enter</kbd> on it, to enlarge it. Pictures inside links keep their link.</p>
+<p><img src="example-image-zoom.png" alt="A diagram from a quiz question enlarged over the page" width="60%"></p>
+<p>It is on by default. Turning it off goes back to the quizdown-js behavior: pictures are shrunk to at most 400 pixels tall and can’t be enlarged. To turn it off for every quiz in a document, add this to the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">image-zoom</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For one quiz, set <code>image_zoom: false</code> in that quiz’s options block.</p>
+</section>
+<section id="events" class="level2">
+<h2 class="anchored" data-anchor-id="events">Events</h2>
+<p>Each quiz tells the page about its results, so your own scripts can record or react to them. Both events bubble, so you can listen on <code>document</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>When</th>
+<th><code>event.detail</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>quizdown:answer</code></td>
+<td>The reader checks an answer. Answers they didn’t check are reported when they finish.</td>
+<td><code>quiz</code>, <code>index</code>, <code>question</code>, <code>type</code>, <code>correct</code></td>
+</tr>
+<tr class="even">
+<td><code>quizdown:complete</code></td>
+<td>The reader reaches the results.</td>
+<td><code>quiz</code>, <code>score</code>, <code>total</code>, <code>answers</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>quiz</code> and <code>index</code> are the positions of the quiz on the page and the question in the quiz, counted from 0. <code>question</code> is the question’s heading as plain text, and <code>type</code> is <code>SingleChoice</code>, <code>MultipleChoice</code> or <code>Sequence</code>. <code>answers</code> lists every question with the same fields plus <code>answered</code>. The same choice is reported once until the reader starts over. <code>event.target</code> is the quiz element.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"quizdown:complete"</span><span class="op">,</span> <span class="kw">function</span> (<span class="bu">event</span>) {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="bu">event</span><span class="op">.</span><span class="at">detail</span><span class="op">.</span><span class="at">score</span> <span class="op">+</span> <span class="st">" of "</span> <span class="op">+</span> <span class="bu">event</span><span class="op">.</span><span class="at">detail</span><span class="op">.</span><span class="at">total</span>)<span class="op">;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Grading happens in the reader’s browser, so don’t rely on these events for graded tests.</p>
+</section>
 <section id="keyboard-shortcuts" class="level2">
 <h2 class="anchored" data-anchor-id="keyboard-shortcuts">Keyboard shortcuts</h2>
 <p>Once a reader clicks into a quiz or reaches it with <kbd>Tab</kbd>, these keys control it:</p>
@@ -674,16 +760,16 @@ $$
 <section id="footer" class="level2">
 <h2 class="anchored" data-anchor-id="footer">Footer</h2>
 <p>Each quiz has a small footer that reads <strong>quizdown</strong> and links to <a href="https://github.com/bonartm/quizdown-js">quizdown-js</a>. To change the text for every quiz in a document, or hide it with <code>false</code>, add this to the YAML header:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">footer</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 3 review"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quizdown</span><span class="kw">:</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">footer</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 3 review"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To change it for one quiz, set <code>footer</code> in that quiz’s options block. This overrides the document setting:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="in">footer: false</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```quizdown</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="in">footer: false</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="in"># Question goes here...</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Custom footer text is shown as plain text, without a link.</p>
 </section>
 <section id="light-and-dark-mode" class="level2">
@@ -693,11 +779,11 @@ $$
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
 <p>Here is the source code for a minimal example: <a href="example.qmd">example.qmd</a>. It sets both a light and a dark theme, so the rendered page has a light/dark toggle:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">light</span><span class="kw">:</span><span class="at"> cosmo</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dark</span><span class="kw">:</span><span class="at"> darkly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 

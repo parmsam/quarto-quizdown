@@ -82,7 +82,26 @@ document.addEventListener("DOMContentLoaded", function () {
 .qd-check-feedback.qd-correct { color: #2e7d32; }
 .qd-check-feedback.qd-incorrect { color: #c62828; }
 :host(.qd-dark) .qd-check-feedback.qd-correct { color: #81c784; }
-:host(.qd-dark) .qd-check-feedback.qd-incorrect { color: #ef9a9a; }`;
+:host(.qd-dark) .qd-check-feedback.qd-incorrect { color: #ef9a9a; }
+/* The last question has a fifth button: slim them so the row fits on phones. */
+@media (max-width: 480px) {
+  .card .container > .row button { padding-left: 0.7em !important; padding-right: 0.7em !important; }
+}
+:host(.qd-zoom) .card img { max-height: none; height: auto; cursor: zoom-in; }
+.qd-progress { max-width: 900px; margin: 0.75em auto; padding: 0 5px; font-size: 0.92em; }
+.qd-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.qd-progress-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1em; }
+.qd-progress ul { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.5em 0; padding: 0; list-style: none; }
+.qd-progress li { margin: 0; }
+.qd-progress button { font: inherit; color: inherit; cursor: pointer; }
+:host .qd-progress button { background: none !important; }
+.qd-progress .qd-link { padding: 0; border: 0; text-decoration: underline; opacity: 0.8; }
+.qd-progress .qd-dot { min-width: 2.9em; padding: 0.25em 0.4em; border: 1px solid currentColor; border-radius: 4px; opacity: 0.75; }
+.qd-progress .qd-dot[aria-current] { box-shadow: 0 0 0 2px currentColor; font-weight: 700; opacity: 1; }
+.qd-progress .qd-right { color: #2e7d32 !important; opacity: 1; }
+.qd-progress .qd-wrong { color: #c62828 !important; opacity: 1; }
+:host(.qd-dark) .qd-progress .qd-right { color: #81c784 !important; }
+:host(.qd-dark) .qd-progress .qd-wrong { color: #ef9a9a !important; }`;
 
     // Truthy unless explicitly turned off ("false", "no", "off", "0", false).
     function isOn(value) {
@@ -105,11 +124,20 @@ document.addEventListener("DOMContentLoaded", function () {
         es: { check: "Comprobar respuesta", correct: "✅ ¡Correcto!", incorrect: "❌ No exactamente. Inténtelo de nuevo.", select: "Seleccione primero una respuesta." }
     };
 
+    // The same, for the progress tracker and image zoom.
+    const progressStrings = {
+        en: { progress: "Your progress: {right} of {total} right, {first} on the first try", none: "Your progress: nothing answered yet", best: "Best score {score}/{total}", above: "Move above quiz", below: "Move below quiz", clear: "Clear progress", confirm: "Click again to clear", go: "Go to question {n}", right: "right last time", wrong: "missed last time", new: "not answered yet", enlarge: "Enlarge image" },
+        de: { progress: "Ihr Fortschritt: {right} von {total} richtig, {first} beim ersten Versuch", none: "Ihr Fortschritt: noch nichts beantwortet", best: "Bestes Ergebnis {score}/{total}", above: "Über das Quiz verschieben", below: "Unter das Quiz verschieben", clear: "Fortschritt löschen", confirm: "Zum Löschen erneut klicken", go: "Zu Frage {n}", right: "zuletzt richtig", wrong: "zuletzt falsch", new: "noch nicht beantwortet", enlarge: "Bild vergrößern" },
+        fr: { progress: "Vos progrès : {right} sur {total} justes, {first} du premier coup", none: "Vos progrès : aucune réponse pour l'instant", best: "Meilleur score {score}/{total}", above: "Placer au-dessus du quiz", below: "Placer sous le quiz", clear: "Effacer les progrès", confirm: "Cliquer encore pour effacer", go: "Aller à la question {n}", right: "juste la dernière fois", wrong: "fausse la dernière fois", new: "pas encore de réponse", enlarge: "Agrandir l'image" },
+        es: { progress: "Su progreso: {right} de {total} correctas, {first} al primer intento", none: "Su progreso: aún no hay respuestas", best: "Mejor puntuación {score}/{total}", above: "Mover encima del cuestionario", below: "Mover debajo del cuestionario", clear: "Borrar el progreso", confirm: "Haga clic otra vez para borrar", go: "Ir a la pregunta {n}", right: "correcta la última vez", wrong: "incorrecta la última vez", new: "sin responder", enlarge: "Ampliar la imagen" }
+    };
+
     // Same rule as quizdown-js: the quiz's `locale`, else the browser language.
-    function getStrings(quiz) {
+    function getStrings(quiz, table) {
+        table = table || strings;
         const lang = String(quiz.config.locale || navigator.language || "en")
             .slice(0, 2).toLowerCase();
-        return strings[lang] || strings.en;
+        return table[lang] || table.en;
     }
 
     // Black or white text, whichever contrasts more with the button color.
@@ -254,9 +282,266 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Question headings are parsed HTML; events and saved progress use plain text.
+    function plainText(html) {
+        return new DOMParser().parseFromString(html || "", "text/html")
+            .body.textContent.trim().replace(/\s+/g, " ");
+    }
+
+    // Tells the page about results, as events on the quiz element that bubble
+    // to document:
+    //   quizdown:answer    an answer was checked, or was in place at the finish
+    //   quizdown:complete  the reader reached the results
+    // The same choice counts once until the reader starts over.
+    function announceResults(el, quiz, quizIndex) {
+        const root = el.shadowRoot;
+        let sent = new Map();
+        let lastRun = "";
+
+        function emit(name, detail) {
+            el.dispatchEvent(new CustomEvent("quizdown:" + name, { bubbles: true, detail: detail }));
+        }
+        function answered(question) {
+            return !!(question.selected && question.selected.length);
+        }
+        function describe(question) {
+            return {
+                index: quiz.questions.indexOf(question),
+                question: plainText(question.text),
+                type: question.questionType,
+                correct: answered(question) && !!question.isCorrect()
+            };
+        }
+        function announce(question) {
+            const selection = JSON.stringify(question.selected);
+            if (!answered(question) || sent.get(question) === selection) return;
+            sent.set(question, selection);
+            emit("answer", Object.assign({ quiz: quizIndex }, describe(question)));
+        }
+
+        root.addEventListener("click", function (event) {
+            if (event.target.closest(".qd-check-button")) {
+                let i = 0;
+                quiz.index.subscribe(function (v) { i = v; })();
+                if (quiz.questions[i]) announce(quiz.questions[i]);
+            }
+            // Starting over empties the answers, so they count again.
+            setTimeout(function () {
+                quiz.questions.forEach(function (question) {
+                    if (!answered(question)) sent.delete(question);
+                });
+            }, 0);
+        });
+        quiz.onResults.subscribe(function (onResults) {
+            if (!onResults) return;
+            const run = JSON.stringify(quiz.questions.map(function (q) { return q.selected; }));
+            if (run === lastRun) return;
+            lastRun = run;
+            quiz.questions.forEach(announce);
+            const answers = quiz.questions.map(function (question) {
+                return Object.assign({ answered: answered(question) }, describe(question));
+            });
+            emit("complete", {
+                quiz: quizIndex,
+                score: answers.filter(function (a) { return a.correct; }).length,
+                total: answers.length,
+                answers: answers
+            });
+        });
+        quiz.isEvaluated.subscribe(function (evaluated) {
+            if (!evaluated) {
+                sent = new Map();
+                lastRun = "";
+            }
+        });
+    }
+
+    // localStorage throws when the browser blocks it; progress then lasts
+    // until the page closes.
+    function readStore(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function writeStore(key, value) {
+        try {
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch (e) { /* not saved */ }
+    }
+
+    // The progress tracker: a summary and one button per question, saved in
+    // the reader's browser for this page and quiz.
+    function addProgress(el, quiz, quizIndex, position) {
+        const root = el.shadowRoot;
+        const t = getStrings(quiz, progressStrings);
+        const key = "quizdown-progress:" + location.pathname + ":" + quizIndex;
+        const positionKey = "quizdown-progress-position";
+
+        // Questions are saved under their heading; repeated headings are numbered.
+        const seen = {};
+        const names = quiz.questions.map(function (question) {
+            const name = plainText(question.text);
+            seen["$" + name] = (seen["$" + name] || 0) + 1;
+            return seen["$" + name] > 1 ? name + " (" + seen["$" + name] + ")" : name;
+        });
+        let saved = null;
+        try { saved = JSON.parse(readStore(key)); } catch (e) { /* damaged: start again */ }
+        if (!saved || typeof saved.questions !== "object" || !saved.questions) saved = { questions: {}, best: null };
+
+        function fill(text, values) {
+            return text.replace(/\{(\w+)\}/g, function (_, name) { return values[name]; });
+        }
+        function add(parent, tag, className) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (tag === "button") node.type = "button";
+            parent.appendChild(node);
+            return node;
+        }
+        const box = document.createElement("section");
+        box.className = "qd-progress";
+        const head = add(box, "div", "qd-progress-head");
+        const summary = add(head, "span");
+        const actions = add(head, "span", "qd-progress-actions");
+        const move = add(actions, "button", "qd-link");
+        const clear = add(actions, "button", "qd-link");
+        const list = add(box, "ul");
+
+        const chosen = readStore(positionKey);
+        let below = (chosen || String(position || "").trim().toLowerCase()) === "below";
+        function place() {
+            if (below) root.appendChild(box);
+            else root.insertBefore(box, root.firstChild);
+            move.textContent = below ? t.above : t.below;
+        }
+        move.addEventListener("click", function () {
+            below = !below;
+            writeStore(positionKey, below ? "below" : "above");
+            place();
+            move.focus({ preventScroll: true });
+            box.scrollIntoView({ block: "nearest" });
+        });
+
+        let index = 0;
+        const dots = names.map(function (name, i) {
+            const dot = add(add(list, "li"), "button", "qd-dot");
+            dot.addEventListener("click", function () { quiz.jump(i); });
+            return dot;
+        });
+        function draw() {
+            let any = false, right = 0, first = 0;
+            names.forEach(function (name, i) {
+                const q = Object.prototype.hasOwnProperty.call(saved.questions, name) ? saved.questions[name] : null;
+                if (q) {
+                    any = true;
+                    if (q.last) right += 1;
+                    if (q.first) first += 1;
+                }
+                dots[i].className = "qd-dot" + (q ? (q.last ? " qd-right" : " qd-wrong") : "");
+                dots[i].textContent = (i + 1) + (q ? (q.last ? " ✓" : " ✗") : "");
+                const label = fill(t.go, { n: i + 1 }) + ": " + (q ? (q.last ? t.right : t.wrong) : t.new);
+                dots[i].title = label;
+                dots[i].setAttribute("aria-label", label);
+                if (i === index) dots[i].setAttribute("aria-current", "true");
+                else dots[i].removeAttribute("aria-current");
+            });
+            const values = { right: right, first: first, total: names.length };
+            summary.textContent = (any ? fill(t.progress, values) : t.none) +
+                (saved.best ? " · " + fill(t.best, saved.best) : "");
+            clear.hidden = !any && !saved.best;
+        }
+
+        // Clearing takes two clicks; anything else in between cancels it.
+        let armed = false;
+        function arm(on) {
+            armed = on;
+            clear.textContent = on ? t.confirm : t.clear;
+        }
+        clear.addEventListener("click", function () {
+            if (!armed) return arm(true);
+            arm(false);
+            saved = { questions: {}, best: null };
+            writeStore(key, null);
+            draw();
+        });
+        document.addEventListener("click", function (event) {
+            if (armed && !event.composedPath().includes(clear)) arm(false);
+        }, true);
+
+        function save() {
+            writeStore(key, JSON.stringify(saved));
+            draw();
+        }
+        el.addEventListener("quizdown:answer", function (event) {
+            const name = names[event.detail.index];
+            const correct = event.detail.correct;
+            const q = Object.prototype.hasOwnProperty.call(saved.questions, name) ? saved.questions[name] : { first: correct };
+            q.last = correct;
+            saved.questions[name] = q;
+            save();
+        });
+        el.addEventListener("quizdown:complete", function (event) {
+            const run = { score: event.detail.score, total: event.detail.total };
+            if (!saved.best || run.score / run.total > saved.best.score / saved.best.total) saved.best = run;
+            save();
+        });
+
+        arm(false);
+        place();
+        quiz.index.subscribe(function (i) { index = i; draw(); });
+    }
+
+    // Pictures show at full size, and open larger when clicked, tapped or
+    // opened with Enter. Pictures inside links keep the link.
+    function addImageZoom(el, quiz) {
+        const root = el.shadowRoot;
+        const t = getStrings(quiz, progressStrings);
+        el.classList.add("qd-zoom");
+
+        function zoomable(node) {
+            return node && node.tagName === "IMG" && !node.closest("a") && node.closest(".card");
+        }
+        function prepare() {
+            root.querySelectorAll(".card img").forEach(function (img) {
+                if (!zoomable(img) || img.tabIndex === 0) return;
+                img.tabIndex = 0;
+                img.setAttribute("role", "button");
+                img.setAttribute("aria-label", t.enlarge + (img.alt ? ": " + img.alt : ""));
+            });
+        }
+        function open(img) {
+            const dialog = document.createElement("dialog");
+            dialog.setAttribute("aria-label", img.alt || t.enlarge);
+            dialog.style.cssText = "padding:0;border:0;background:#fff;max-width:96vw;max-height:92vh;overflow:auto;cursor:zoom-out";
+            const big = document.createElement("img");
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            const width = img.naturalWidth || img.width;
+            big.style.cssText = "display:block;max-width:none;height:auto;width:" +
+                Math.max(width, Math.min(window.innerWidth * 0.9, width * 1.6)) + "px";
+            dialog.appendChild(big);
+            dialog.addEventListener("click", function () { dialog.close(); });
+            dialog.addEventListener("close", function () { dialog.remove(); });
+            // Keep the quiz's own shortcuts quiet while the picture is open.
+            dialog.addEventListener("keydown", function (event) { event.stopPropagation(); });
+            document.body.appendChild(dialog);
+            dialog.showModal();
+        }
+        root.addEventListener("click", function (event) {
+            if (zoomable(event.target)) open(event.target);
+        });
+        root.addEventListener("keydown", function (event) {
+            if ((event.key !== "Enter" && event.key !== " ") || !zoomable(event.target)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            open(event.target);
+        });
+        prepare();
+        new MutationObserver(prepare).observe(root, { childList: true, subtree: true });
+    }
+
     window.addEventListener("load", function () {
         const quizzes = document.querySelectorAll(".quizdown");
-        quizzes.forEach(function (el) {
+        quizzes.forEach(function (el, quizIndex) {
             const app = quizdown.createApp(el.innerHTML, el, {});
             if (!el.shadowRoot) return;
 
@@ -275,6 +560,16 @@ document.addEventListener("DOMContentLoaded", function () {
             if (isOn(firstDefined(config.check_answers, config.checkAnswers,
                 el.dataset.checkAnswers))) {
                 addCheckButton(el, quiz);
+            }
+            announceResults(el, quiz, quizIndex);
+            if (isOn(firstDefined(config.progress, el.dataset.progress, false))) {
+                addProgress(el, quiz, quizIndex, firstDefined(
+                    config.progress_position, config.progressPosition,
+                    el.dataset.progressPosition));
+            }
+            if (isOn(firstDefined(config.image_zoom, config.imageZoom,
+                el.dataset.imageZoom))) {
+                addImageZoom(el, quiz);
             }
         });
 

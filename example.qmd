@@ -7,6 +7,8 @@ format:
       dark: darkly
 filters: 
     - quizdown
+quizdown:
+  progress: true
 ---
 
 A Quarto filter extension for writing short quizzes with a markdown-like syntax. It is based on the quizdown-js library and the hugo-quiz extension originally developed by [bonartm](https://github.com/bonartm): 
