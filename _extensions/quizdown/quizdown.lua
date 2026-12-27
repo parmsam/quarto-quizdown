@@ -1,5 +1,8 @@
 local check_answers = true
 local answer_letters = false
+local progress = false
+local progress_position = nil
+local image_zoom = true
 local footer = nil
 
 local function ensureHtmlDeps()
@@ -29,8 +32,7 @@ local function readFlag(opts, name, default)
   return not (s == 'false' or s == 'no' or s == 'off' or s == '0')
 end
 
--- Reads `quizdown: check-answers:`, `quizdown: answer-letters:` and
--- `quizdown: footer:` from the document's YAML header.
+-- Reads the document-wide settings under `quizdown:` in the YAML header.
 local function readMeta(meta)
   local opts = meta['quizdown']
   if type(opts) ~= 'table' then return end
@@ -44,6 +46,13 @@ local function readMeta(meta)
 
   check_answers = readFlag(opts, 'check-answers', check_answers)
   answer_letters = readFlag(opts, 'answer-letters', answer_letters)
+  progress = readFlag(opts, 'progress', progress)
+  image_zoom = readFlag(opts, 'image-zoom', image_zoom)
+
+  local position = opts['progress-position'] or opts['progress_position']
+  if position ~= nil then
+    progress_position = pandoc.utils.stringify(position)
+  end
 end
 
 local function renderQuiz(block)
@@ -51,6 +60,11 @@ local function renderQuiz(block)
     ensureHtmlDeps()
     local attr = ' data-check-answers="' .. tostring(check_answers) .. '"'
       .. ' data-answer-letters="' .. tostring(answer_letters) .. '"'
+      .. ' data-progress="' .. tostring(progress) .. '"'
+      .. ' data-image-zoom="' .. tostring(image_zoom) .. '"'
+    if progress_position ~= nil then
+      attr = attr .. ' data-progress-position="' .. escapeAttr(progress_position) .. '"'
+    end
     if footer ~= nil then
       attr = attr .. ' data-footer="' .. escapeAttr(footer) .. '"'
     end

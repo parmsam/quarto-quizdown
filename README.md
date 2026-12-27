@@ -15,6 +15,9 @@ The original [quizdown-js](https://github.com/bonartm/quizdown-js) library was a
 
 - **Check answer button:** readers can grade each question as they go instead of waiting for the end. See [Checking answers as you go](#checking-answers-as-you-go).
 - **Answer letters:** optionally label the answers A, B, C and so on, like a paper quiz. See [Answer letters](#answer-letters).
+- **Progress tracker:** optionally show which questions a reader got right or missed, saved in their browser. See [Progress tracker](#progress-tracker).
+- **Image zoom:** pictures show at full size, and readers can click to enlarge them. See [Image zoom](#image-zoom).
+- **Events:** other scripts on the page can listen for answers and scores. See [Events](#events).
 - **Keyboard shortcuts:** arrow keys, number keys, <kbd>Enter</kbd> and <kbd>H</kbd> control the active quiz. See [Keyboard shortcuts](#keyboard-shortcuts).
 - **Dark mode:** quizzes, including their code blocks, follow Quarto's light/dark theme toggle. See [Light and dark mode](#light-and-dark-mode).
 - **Customizable footer:** change or hide the footer under each quiz. See [Footer](#footer).
@@ -187,9 +190,12 @@ shuffle_answers: true
 | `locale` | browser language | Language of the quiz buttons and results: `en`, `de`, `fr` or `es`. |
 | `check_answers` | `true` | Show the **Check answer** button. Added by this extension; see [Checking answers as you go](#checking-answers-as-you-go). |
 | `answer_letters` | `false` | Label the answers A, B, C and so on. Added by this extension; see [Answer letters](#answer-letters). |
+| `progress` | `false` | Show the progress tracker. Added by this extension; see [Progress tracker](#progress-tracker). |
+| `progress_position` | `above` | Put the tracker `above` or `below` the quiz. Added by this extension. |
+| `image_zoom` | `true` | Show pictures at full size and let readers enlarge them. Added by this extension; see [Image zoom](#image-zoom). |
 | `footer` | `quizdown` | Text under the quiz, or `false` to hide it. Added by this extension; see [Footer](#footer). |
 
-The color, shuffle and answer letter options also accept camelCase (`primaryColor`, `shuffleAnswers`, `answerLetters` and so on). `nQuestions` and `locale` work only in the spelling shown.
+The color, shuffle, answer letter, progress and image zoom options also accept camelCase (`primaryColor`, `shuffleAnswers`, `answerLetters` and so on). `nQuestions` and `locale` work only in the spelling shown.
 
 > **Per-question options are not supported.** The quizdown-js docs also describe an options block placed after a question heading, for example to turn off `shuffle_answers` for one question. The version bundled here (quizdown-js 0.6.0) ignores those blocks; only the block at the top of the quiz takes effect. To give one question different settings, put it in its own `quizdown` block.
 
@@ -247,6 +253,76 @@ answer_letters: true
 ````
 
 Letters follow the order on screen, so shuffled answers still read A, B, C from top to bottom, and the same answer can have a different letter for each reader. If your question refers to answers by letter, also set `shuffle_answers: false`. Sequence questions don't get letters, because their items move.
+
+## Progress tracker
+
+The tracker shows how many questions the reader has right, how many they got on the first try, their best score, and a numbered button for each question. Buttons are marked ✓ or ✗ for the latest answer, the question on screen is outlined, and clicking a button jumps to that question.
+
+<p>
+  <img src="example-progress.png" alt="Progress tracker above a quiz in light mode: questions 1 and 4 right, question 2 missed and on screen" width="49%"/>
+  <img src="example-progress-dark.png" alt="The same progress tracker in dark mode" width="49%"/>
+</p>
+
+It is off by default. To turn it on for every quiz in a document, add this to the YAML header:
+
+```yaml
+quizdown:
+  progress: true
+  progress-position: below   # optional; the default is above
+```
+
+For one quiz, set `progress` and `progress_position` in that quiz's options block. These override the document settings:
+
+````markdown
+```quizdown
+---
+progress: true
+progress_position: below
+---
+
+# Question goes here...
+```
+````
+
+An answer counts when the reader presses **Check answer** or finishes the quiz. Readers can move the tracker above or below the quiz, and clear their progress; a position they choose applies to every quiz on the site and overrides yours.
+
+Progress is saved in the reader's own browser (`localStorage`) and is never sent anywhere, so it doesn't follow them to another browser or device. It is stored by page address, the quiz's place on the page and each question's heading. Moving a page, reordering its quizzes or rewording a heading starts that progress afresh.
+
+## Image zoom
+
+Pictures in a quiz show at full size (up to the width of the quiz), and readers can click or tap one, or press <kbd>Enter</kbd> on it, to enlarge it. Pictures inside links keep their link.
+
+<img src="example-image-zoom.png" alt="A diagram from a quiz question enlarged over the page" width="60%"/>
+
+It is on by default. Turning it off goes back to the quizdown-js behavior: pictures are shrunk to at most 400 pixels tall and can't be enlarged. To turn it off for every quiz in a document, add this to the YAML header:
+
+```yaml
+quizdown:
+  image-zoom: false
+```
+
+For one quiz, set `image_zoom: false` in that quiz's options block.
+
+## Events
+
+Each quiz tells the page about its results, so your own scripts can record or react to them. Both events bubble, so you can listen on `document`:
+
+| Event | When | `event.detail` |
+|---|---|---|
+| `quizdown:answer` | The reader checks an answer. Answers they didn't check are reported when they finish. | `quiz`, `index`, `question`, `type`, `correct` |
+| `quizdown:complete` | The reader reaches the results. | `quiz`, `score`, `total`, `answers` |
+
+`quiz` and `index` are the positions of the quiz on the page and the question in the quiz, counted from 0. `question` is the question's heading as plain text, and `type` is `SingleChoice`, `MultipleChoice` or `Sequence`. `answers` lists every question with the same fields plus `answered`. The same choice is reported once until the reader starts over. `event.target` is the quiz element.
+
+```html
+<script>
+document.addEventListener("quizdown:complete", function (event) {
+  console.log(event.detail.score + " of " + event.detail.total);
+});
+</script>
+```
+
+Grading happens in the reader's browser, so don't rely on these events for graded tests.
 
 ## Keyboard shortcuts
 
